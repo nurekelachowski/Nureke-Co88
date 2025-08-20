@@ -1,0 +1,128 @@
+# Nureke-Co88
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Игра Пенальти</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: green;
+      color: white;
+      text-align: center;
+    }
+    h1 {
+      margin-top: 20px;
+    }
+    .goal {
+      margin: 30px auto;
+      width: 300px;
+      height: 150px;
+      border: 5px solid white;
+      border-radius: 10px;
+      position: relative;
+      background: #0a0;
+    }
+    .goalkeeper {
+      width: 50px;
+      height: 50px;
+      background: white;
+      border-radius: 50%;
+      position: absolute;
+      bottom: 10px;
+      left: 125px;
+      transition: all 0.3s;
+    }
+    .ball {
+      width: 30px;
+      height: 30px;
+      background: black;
+      border-radius: 50%;
+      margin: 20px auto;
+    }
+    .buttons {
+      margin-top: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      background: white;
+      color: green;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ddd;
+    }
+    .scoreboard {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚽ Игра Пенальти</h1>
+  <div class="goal">
+    <div class="goalkeeper" id="goalkeeper"></div>
+  </div>
+  <div class="ball"></div>
+  <div class="buttons">
+    <button onclick="shoot('left')">◀️ Левая</button>
+    <button onclick="shoot('center')">⬆️ Центр</button>
+    <button onclick="shoot('right')">▶️ Правая</button>
+  </div>
+  <div class="scoreboard">
+    Уровень: <span id="level">1</span><br>
+    Голы подряд: <span id="streak">0</span>
+  </div>
+  <h2 id="message"></h2>
+
+  <script>
+    let streak = 0;
+    let level = 1;
+    let goalkeeper = document.getElementById("goalkeeper");
+    let streakDisplay = document.getElementById("streak");
+    let levelDisplay = document.getElementById("level");
+    let message = document.getElementById("message");
+
+    const levelGoals = {1:5, 2:10, 3:15};
+
+    function shoot(direction) {
+      // вратарь прыгает случайно
+      let goalieChoice = ["left","center","right"][Math.floor(Math.random()*3)];
+
+      if (goalieChoice === "left") goalkeeper.style.left = "20px";
+      if (goalieChoice === "center") goalkeeper.style.left = "125px";
+      if (goalieChoice === "right") goalkeeper.style.left = "230px";
+
+      if (direction === goalieChoice) {
+        message.textContent = "❌ Вратарь отбил!";
+        streak = 0;
+      } else {
+        message.textContent = "✅ ГОООЛ!";
+        streak++;
+      }
+
+      streakDisplay.textContent = streak;
+
+      // проверяем уровень
+      if (streak >= levelGoals[level]) {
+        if (level < 3) {
+          level++;
+          streak = 0;
+          message.textContent = "🎉 Уровень пройден! Теперь нужно " + levelGoals[level] + " голов подряд!";
+          levelDisplay.textContent = level;
+          streakDisplay.textContent = streak;
+        } else {
+          message.textContent = "🏆 Ты прошёл все уровни! Чемпион!";
+        }
+      }
+    }
+  </script>
+</body>
+</html>
